@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Отчёт - Веб-программирование. Смирнов Фёдор. K3340</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Веб-программирование. Смирнов Фёдор. K3340</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">Главная</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">ЛР1</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../lr1/report/" class="dropdown-item">Отчёт</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">ЛР2</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../lr2/report/" class="dropdown-item">Отчёт</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">ЛР3</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">Отчёт</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../../lr2/report/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" class="nav-link disabled">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#3-api" class="nav-link">Лабораторная работа 3. API диспетчера автобусного парка</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#_1" class="nav-link">Модель данных</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#_2" class="nav-link">Отчёт диспетчера</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#api" class="nav-link">Справочник API</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="3-api">Лабораторная работа 3. API диспетчера автобусного парка</h1>
+<p>Смирнов Фёдор, K3340 · Вариант 9 «Автобусный парк»</p>
+<p>Диспетчер ведёт справочники маршрутов, машин и водителей, назначает смены и регистрирует невыходы на линию. По этим записям сервис строит отчёт по типам автобусов. Приложение написано на Django и Django REST Framework, данные хранятся в PostgreSQL, за регистрацию и токены отвечает Djoser.</p>
+<p>Исходный код находится в <code>students/K3340/Smirnov_Fedor/laboratory_work_3</code>. Проект использует Python 3.12, Django 5.2 и PostgreSQL 17.</p>
+<h2 id="_1">Модель данных</h2>
+<p><a href="../img/fleet-er.png"><img alt="ER-диаграмма автобусного парка. Восемь таблиц, включая водителей, оклады, автобусы, график работы и невыходы" src="../img/fleet-er.png" /></a></p>
+<p>Схема содержит восемь таблиц автопарка. Поле <code>driver.user_id</code> связывает водителя со стандартной учётной записью Django. При удалении учётной записи карточка водителя сохраняется.</p>
+<table>
+<thead>
+<tr>
+<th>Таблица</th>
+<th>Какие данные хранит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>driver_class</code></td>
+<td>Номер класса (1, 2 или 3) и описание</td>
+</tr>
+<tr>
+<td><code>pay_rate</code></td>
+<td>Оклад для класса и минимального стажа. Пара «класс, порог стажа» уникальна</td>
+</tr>
+<tr>
+<td><code>bus_type</code></td>
+<td>Название типа и вместимость в пассажирах</td>
+</tr>
+<tr>
+<td><code>bus</code></td>
+<td>Госномер, тип и дата списания</td>
+</tr>
+<tr>
+<td><code>route</code></td>
+<td>Номер маршрута, конечные остановки, часы движения, интервал и длительность поездки в минутах</td>
+</tr>
+<tr>
+<td><code>driver</code></td>
+<td>Табельный номер, ФИО, паспорт, дата рождения, класс, даты начала стажа и увольнения, закреплённые машина и маршрут</td>
+</tr>
+<tr>
+<td><code>work_schedule</code></td>
+<td>Дата, номер смены, маршрут, плановые водитель и автобус, статус и фактический состав смены</td>
+</tr>
+<tr>
+<td><code>service_absence</code></td>
+<td>Смена, причина невыхода, отсутствующий водитель и примечание</td>
+</tr>
+</tbody>
+</table>
+<p>Новая смена получает статус <code>planned</code>. При выполнении диспетчер устанавливает <code>operated</code> и указывает фактических водителя и автобус. Оба поля пусты у запланированной или отменённой смены. Для каждой даты и номера смены плановые и фактические назначения проверяются на уникальность отдельно.</p>
+<p>На смену приходится не более одной записи о невыходе. При причине <code>no_driver</code> указывается отсутствующий водитель. При поломке плановой машины смену можно выполнить на подменном автобусе и сохранить причину замены.</p>
+<p><strong>Оклад.</strong> Для водителя выбираются тарифы его класса с порогом не выше фактического стажа. Первый тариф после сортировки по убыванию порога даёт действующий оклад.</p>
+<pre><code class="language-python">rates = self.driver_class.rates.filter(min_years__lte=self.experience_years)
+return rates.order_by(&quot;-min_years&quot;).values_list(&quot;amount&quot;, flat=True).first()
+</code></pre>
+<h2 id="_2">Отчёт диспетчера</h2>
+<p>За выбранную дату отчёт отбирает выполненные смены. Группу определяет тип фактического автобуса. Внутри каждой группы по каждому маршруту перечисляются фактические машины и водители без повторов. Маршрут, обслуженный несколькими типами машин, учитывается в общей длительности один раз.</p>
+<p>Численность парка включает все несписанные на эту дату машины. Число водителей, средний возраст и средний стаж рассчитываются по работающим на эту дату водителям. Если выполненных смен нет, группы типов сохраняются с пустыми списками маршрутов, а длительность обслуживания равна нулю.</p>
+<p><strong>Результат запроса <code>GET /api/reports/fleet/?date=2026-12-07</code></strong></p>
+<table>
+<thead>
+<tr>
+<th>Тип</th>
+<th style="text-align: right;">Машин в парке</th>
+<th>Обслуживаемые маршруты</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Городской</td>
+<td style="text-align: right;">2</td>
+<td>№ 12 и № 25</td>
+</tr>
+<tr>
+<td>Малый</td>
+<td style="text-align: right;">1</td>
+<td>№ 12</td>
+</tr>
+</tbody>
+</table>
+<p>Время от кольца до кольца составляет 40 минут для № 12 и 35 минут для № 25. Итог по парку — <strong>75 минут</strong>. В штате 3 водителя, их средний возраст — 35 лет, средний стаж — 10,67 года.</p>
+<p>На следующий день автобус А101ВС78 не вышел из-за поломки. В смене на маршруте № 25 Иван Орлов получил А102ВС78. Отчёт за 8 декабря показывает эту замену, а отчёт за 7 декабря сохраняет прежний состав.</p>
+<h2 id="api">Справочник API</h2>
+<p>Доступ к <code>/api/</code> имеет диспетчер с правом <code>is_staff=True</code>. Он получает токен через <code>POST /auth/token/login/</code> и передаёт его в заголовке <code>Authorization: Token &lt;токен&gt;</code>.</p>
+<h3 id="_3">Справочники и рабочие записи</h3>
+<table>
+<thead>
+<tr>
+<th>Адрес коллекции</th>
+<th>Особенности реализации</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/classes/</code>, <code>/api/rates/</code></td>
+<td>Номер класса водителя служит его идентификатором. Для класса можно задать несколько тарифов с разными порогами стажа.</td>
+</tr>
+<tr>
+<td><code>/api/drivers/</code></td>
+<td>Карточка водителя содержит вычисленные поля <code>experience_years</code> и <code>salary</code>. Если подходящего тарифа нет, <code>salary</code> равно <code>null</code>.</td>
+</tr>
+<tr>
+<td><code>/api/bus-types/</code>, <code>/api/buses/</code></td>
+<td>Тип автобуса содержит список машин <code>buses</code>. В карточке машины поле <code>capacity</code> показывает вместимость её типа.</td>
+</tr>
+<tr>
+<td><code>/api/routes/</code></td>
+<td>В карточке маршрута поле <code>scheduled_buses</code> перечисляет плановые автобусы без повторов.</td>
+</tr>
+<tr>
+<td><code>/api/shifts/</code></td>
+<td>При замене диспетчер отправляет <code>PATCH /api/shifts/{id}/</code> с полями <code>result</code>, <code>actual_driver</code> и <code>actual_bus</code>. Исходное назначение сохраняется в <code>planned_driver</code> и <code>planned_bus</code>.</td>
+</tr>
+<tr>
+<td><code>/api/absences/</code></td>
+<td>Невыход привязан к смене через <code>schedule</code>. В ответе <code>date</code> и <code>bus</code> берутся из плана смены, а <code>reason_label</code> содержит название причины.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_4">График и отчёты</h3>
+<table>
+<thead>
+<tr>
+<th>GET-запрос</th>
+<th>Что возвращает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/routes/{id}/drivers/</code></td>
+<td>Закреплённые за маршрутом водители и те, кто назначен на него по плану или фактически вышел на линию. У каждого в <code>shifts</code> перечислены только его смены на выбранном маршруте.</td>
+</tr>
+<tr>
+<td><code>/api/reports/route-hours/</code></td>
+<td>Время начала и окончания движения по каждому маршруту.</td>
+</tr>
+<tr>
+<td><code>/api/reports/route-duration/</code></td>
+<td>Сумму длительностей всех маршрутов из справочника в минутах.</td>
+</tr>
+<tr>
+<td><code>/api/reports/absences/?date=2026-12-08</code></td>
+<td>Зарегистрированные невыходы с причинами за указанную дату. Дата обязательна. Если в эту смену плановый автобус вышел на линию с другим водителем, запись пропускается.</td>
+</tr>
+<tr>
+<td><code>/api/reports/driver-classes/</code></td>
+<td>Число работающих водителей по каждому классу на сегодня, включая классы с нулевым числом водителей.</td>
+</tr>
+<tr>
+<td><code>/api/reports/fleet/?date=2026-12-07</code></td>
+<td>Обслуженные маршруты по типам фактических автобусов, общую длительность этих маршрутов и показатели парка. По умолчанию берётся текущая дата.</td>
+</tr>
+</tbody>
+</table></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
