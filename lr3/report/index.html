@@ -64,6 +64,15 @@
 </li>
                                 </ul>
                             </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">ЛР4</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../lr4/report/" class="dropdown-item">Отчёт</a>
+</li>
+                                </ul>
+                            </li>
                         </ul>
 
                     <ul class="nav navbar-nav ms-md-auto">
@@ -78,7 +87,7 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a rel="next" class="nav-link disabled">
+                                <a rel="next" href="../../lr4/report/" class="nav-link">
                                     Next <i class="fa fa-arrow-right"></i>
                                 </a>
                             </li>
@@ -205,6 +214,7 @@ return rates.order_by(&quot;-min_years&quot;).values_list(&quot;amount&quot;, fl
 <p>На следующий день автобус А101ВС78 не вышел из-за поломки. В смене на маршруте № 25 Иван Орлов получил А102ВС78. Отчёт за 8 декабря показывает эту замену, а отчёт за 7 декабря сохраняет прежний состав.</p>
 <h2 id="api">Справочник API</h2>
 <p>Доступ к <code>/api/</code> имеет диспетчер с правом <code>is_staff=True</code>. Он получает токен через <code>POST /auth/token/login/</code> и передаёт его в заголовке <code>Authorization: Token &lt;токен&gt;</code>.</p>
+<p>В ответе <code>GET /auth/users/me/</code> поле <code>is_staff</code> доступно только для чтения. По нему <a href="../../lr4/report/">клиент ЛР4</a> показывает разделы диспетчера. Права на запросы к данным парка проверяет Django REST Framework.</p>
 <h3 id="_3">Справочники и рабочие записи</h3>
 <table>
 <thead>
