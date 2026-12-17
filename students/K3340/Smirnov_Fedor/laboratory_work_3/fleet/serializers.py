@@ -1,9 +1,16 @@
 from copy import copy
 
 from django.core.exceptions import ValidationError
+from djoser.serializers import UserSerializer
 from rest_framework import serializers
 
 from .models import Bus, BusType, Driver, DriverClass, PayRate, Route, ServiceAbsence, WorkSchedule
+
+
+class CurrentUserSerializer(UserSerializer):
+    class Meta(UserSerializer.Meta):
+        fields = UserSerializer.Meta.fields + ("is_staff",)
+        read_only_fields = UserSerializer.Meta.read_only_fields + ("is_staff",)
 
 
 class FleetSerializer(serializers.ModelSerializer):
